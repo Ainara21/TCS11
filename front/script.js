@@ -6,7 +6,7 @@ const loader = document.getElementById("loader");
 const errorMessage = document.getElementById("error-message");
 const results = document.getElementById("results");
 
-const API_BASE_URL = "http://localhost:3000";
+const apiURL = "http://localhost:3000";
 
 function showLoader() {
   loader.classList.remove("hidden");
@@ -92,7 +92,8 @@ async function loadData(type) {
   statusMessage.textContent = "Consultando el backend...";
 
   try {
-    const response = await fetch(`${API_BASE_URL}/${type}`);
+    const response = await fetch(`${apiURL
+    }/${type}`);
     const data = await response.json();
 
     if (!response.ok) {
